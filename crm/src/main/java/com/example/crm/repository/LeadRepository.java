@@ -9,12 +9,6 @@ import java.util.List;
 @Repository
 public interface LeadRepository extends JpaRepository<Lead, Long> {
 
-    // Get all hot leads
-    List<Lead> findByHotLeadTrue();
+    boolean existsByPhone(String phone);
 
-    // Get leads by stage (NEW, CONTACTED, etc.)
-    List<Lead> findByStage(String stage);
-
-    // Search by phone
-    Lead findByPhone(String phone);
 }
