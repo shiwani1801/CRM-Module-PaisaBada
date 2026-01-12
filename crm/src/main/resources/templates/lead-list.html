@@ -1,0 +1,28 @@
+<div th:fragment="leadTable" xmlns:th="http://www.w3.org/1999/xhtml">
+    <table class="table table-hover mb-0">
+        <thead class="table-light">
+        <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Stage</th>
+            <th>Follow-up</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="lead : ${leads}"
+            th:classappend="${lead.hotLead} ? 'hot' : ''"
+            th:onclick="|window.location='/crm/' + ${lead.id}|"
+            class="pointer">
+            <td>
+                <span th:if="${lead.hotLead}">🔥</span>
+                <span th:text="${lead.name != null ? lead.name : '-'}"></span>
+            </td>
+            <td th:text="${lead.phone != null ? lead.phone : '-'}"></td>
+            <td th:text="${lead.email != null ? lead.email : '-'}"></td>
+            <td th:text="${lead.stage != null ? lead.stage : '-'}"></td>
+            <td th:text="${lead.followUpTime != null ? lead.followUpTime : '-'}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
