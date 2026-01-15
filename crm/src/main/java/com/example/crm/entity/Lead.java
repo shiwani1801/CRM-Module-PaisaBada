@@ -8,7 +8,7 @@ import lombok.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "leads")
+@Table(name = "crm_leads")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -22,7 +22,9 @@ public class Lead {
     private Long id;
 
     private String name;
+    @Column(unique = true)
     private String email;
+    @Column(unique = true)
     private String phone;
 
     @Enumerated(EnumType.STRING)
@@ -37,6 +39,13 @@ public class Lead {
 
     private LocalDateTime followUpDate;
     private LocalDateTime createdAt;
+    @Column(name = "email_sent")
+    private Boolean emailSent = false;
+
+    private Boolean followUpDue = false;
+    private String remarks ;
+
+
 
 }
 

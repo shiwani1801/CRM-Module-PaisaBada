@@ -1,537 +1,173 @@
-<!--<!DOCTYPE html>-->
-<!--<html xmlns:th="http://www.thymeleaf.org">-->
-<!--<head>-->
-<!--    <title>Paisabada CRM</title>-->
-<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">-->
-<!--    <style>-->
-<!--        body { background-color: #f5f7fb; }-->
-<!--        .lead-list { height: 75vh; overflow-y: auto; }-->
-<!--        .hot { background-color: #fff3cd; }-->
-<!--        .pointer { cursor: pointer; }-->
-<!--    </style>-->
-<!--</head>-->
-<!--<body>-->
-
-<!--<nav class="navbar navbar-dark bg-primary px-3">-->
-<!--    <span class="navbar-brand">PAISABADA CRM</span>-->
-<!--</nav>-->
-
-
-<!--<div class="filters">-->
-<!--    <input type="text" placeholder="Search by Phone or Name">-->
-
-<!--    <select>-->
-<!--        <option>All Stages</option>-->
-<!--        <option>New</option>-->
-<!--        <option>Contacted</option>-->
-<!--        <option>Interested</option>-->
-<!--        <option>Converted</option>-->
-<!--        <option>Lost</option>-->
-<!--    </select>-->
-
-<!--    <select>-->
-<!--        <option>All Leads</option>-->
-<!--        <option>Hot Lead</option>-->
-<!--        <option>Normal Lead</option>-->
-<!--    </select>-->
-<!--</div>-->
-
-<!--<div class="container-fluid mt-3">-->
-<!--    <div class="row">-->
-
-<!--        &lt;!&ndash; LEFT: Lead List &ndash;&gt;-->
-<!--        <div class="col-md-5">-->
-<!--            <div class="card">-->
-<!--                <div class="card-header bg-primary text-white">Lead List</div>-->
-<!--                <div class="card-body lead-list p-0">-->
-<!--                    <table class="table table-hover mb-0">-->
-<!--                        <thead class="table-light">-->
-<!--                        <tr>-->
-<!--                            <th>Name</th>-->
-<!--                            <th>Phone</th>-->
-<!--                            <th>email</th>-->
-<!--                            <th>Stage</th>-->
-<!--                            <th>Follow-up</th>-->
-<!--                        </tr>-->
-<!--                        </thead>-->
-<!--                        <tbody>-->
-<!--                        <tr th:each="lead : ${leads}"-->
-<!--                            th:classappend="${lead.hotLead} ? 'hot' : ''"-->
-<!--                            th:onclick="|window.location='/crm/' + ${lead.id}|"-->
-<!--                            class="pointer">-->
-<!--                            <td>-->
-<!--                                <span th:if="${lead.hotLead}">🔥</span>-->
-<!--                                <span th:text="${lead.name != null ? lead.name : '-'}"></span>-->
-<!--                            </td>-->
-<!--                            <td th:text="${lead.phone != null ? lead.phone : '-'}"></td>-->
-<!--                            <td th:text="${lead.email != null ? lead.email : '-'}"></td>-->
-<!--                            <td th:text="${lead.stage != null ? lead.stage : '-'}"></td>-->
-<!--                            <td th:text="${lead.followUpTime != null ? lead.followUpTime : '-'}"></td>-->
-<!--                        </tr>-->
-<!--                        </tbody>-->
-<!--                    </table>-->
-<!--                </div>-->
-<!--            </div>-->
-<!--        </div>-->
-
-<!--        &lt;!&ndash; RIGHT: Lead Details &ndash;&gt;-->
-<!--        <div class="col-md-7">-->
-<!--            <div class="card">-->
-<!--                <div class="card-header bg-primary text-white">Lead Details</div>-->
-<!--                <div class="card-body">-->
-<!--                    <form th:action="@{/crm/save}" th:object="${selectedLead}" method="post">-->
-
-<!--                        <input type="hidden" th:field="*{id}"/>-->
-
-<!--                        <div class="mb-2">-->
-<!--                            <label>Name</label>-->
-<!--                            <input type="text" class="form-control" th:field="*{name}" th:value="*{name}" readonly>-->
-<!--                        </div>-->
-
-<!--                        <div class="mb-2">-->
-<!--                            <label>Phone</label>-->
-<!--                            <input type="text" class="form-control" th:field="*{phone}" th:value="*{phone}" readonly>-->
-<!--                        </div>-->
-
-<!--                        <div class="mb-2">-->
-<!--                            <label>Email</label>-->
-<!--                            <input type="email" class="form-control" th:field="*{email}" th:value="*{email}" readonly>-->
-<!--                        </div>-->
-
-<!--                        <div class="mb-2">-->
-<!--                            <label>Email</label>-->
-<!--                            <input type="email" class="form-control" th:field="*{email}" readonly>-->
-<!--                        </div>-->
-
-<!--                        &lt;!&ndash; ✅ Welcome Message Status &ndash;&gt;-->
-<!--                        <div class="mb-2">-->
-<!--                            <label>Welcome Message</label>-->
-<!--                            <div>-->
-<!--                                <span th:if="${selectedLead.welcomeMsgSent}" class="text-success fw-bold">-->
-<!--                                    ✔ Sent-->
-<!--                                </span>-->
-<!--                                <span th:unless="${selectedLead.welcomeMsgSent}" class="text-danger">-->
-<!--                                    ❌ Not Sent-->
-<!--                                </span>-->
-<!--                            </div>-->
-<!--                        </div>-->
-
-
-<!--                        <hr>-->
-
-<!--                        <div class="row">-->
-<!--                            <div class="col-md-6 mb-2">-->
-<!--                                <label>Call Status</label>-->
-<!--                                <select class="form-select" th:field="*{callStatus}">-->
-<!--                                    <option th:value="'CONNECTED'">Connected</option>-->
-<!--                                    <option th:value="'NOT_CONNECTED'">Not Connected</option>-->
-<!--                                    <option th:value="'NOT_RESPONDING'">Not Responding</option>-->
-<!--                                </select>-->
-<!--                            </div>-->
-
-<!--                            <div class="col-md-6 mb-2">-->
-<!--                                <label>Lead Generated</label>-->
-<!--                                <select class="form-select" th:field="*{leadGenerated}">-->
-<!--                                    <option th:value="true">Yes</option>-->
-<!--                                    <option th:value="false">No</option>-->
-<!--                                </select>-->
-<!--                            </div>-->
-<!--                        </div>-->
-
-<!--                        <div class="mb-2">-->
-<!--                            <label>Lead Stage</label>-->
-<!--                            <select class="form-select" th:field="*{stage}">-->
-<!--                                <option th:value="'NEW'">NEW</option>-->
-<!--                                <option th:value="'CONTACTED'">CONTACTED</option>-->
-<!--                                <option th:value="'INTERESTED'">INTERESTED</option>-->
-<!--                                <option th:value="'CONVERTED'">CONVERTED</option>-->
-<!--                                <option th:value="'LOST'">LOST</option>-->
-<!--                            </select>-->
-<!--                        </div>-->
-
-<!--                        <div class="mb-2">-->
-<!--                            <label>Follow-up Date & Time</label>-->
-<!--                            <input type="datetime-local" class="form-control" th:field="*{followUpTime}">-->
-<!--                        </div>-->
-
-<!--                        <div class="mb-2">-->
-<!--                            <label>Remarks</label>-->
-<!--                            <textarea class="form-control" rows="3" th:field="*{remarks}"></textarea>-->
-<!--                        </div>-->
-
-<!--                        <div class="mb-3">-->
-<!--                            <label>Hot Lead</label>-->
-<!--                            <div>-->
-<!--                                <span th:if="${selectedLead.hotLead}" class="text-danger fw-bold">🔥 YES</span>-->
-<!--                                <span th:unless="${selectedLead.hotLead}">NO</span>-->
-<!--                            </div>-->
-<!--                        </div>-->
-
-<!--                        <div class="d-flex gap-2">-->
-<!--                            <button type="submit" class="btn btn-success">Save</button>-->
-<!--                            <a class="btn btn-success" th:href="'https://wa.me/' + ${selectedLead.phone}">WhatsApp</a>-->
-<!--                            <a class="btn btn-warning" th:href="'mailto:' + ${selectedLead.email}">Send Email</a>-->
-<!--                        </div>-->
-
-<!--                    </form>-->
-<!--                </div>-->
-<!--            </div>-->
-<!--        </div>-->
-
-<!--    </div>-->
-<!--</div>-->
-
-<!--</body>-->
-<!--</html>-->
-
-
-
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Paisabada CRM</title>
+    <meta charset="UTF-8">
+    <title>Paisabada CRM – Leads</title>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <style>
-        body { background-color: #f5f7fb; }
-        .lead-list { height: 75vh; overflow-y: auto; }
-        .hot { background-color: #fff3cd; }
-        .pointer { cursor: pointer; }
-        .filters { padding: 10px; display: flex; gap: 10px; }
+        body { background-color: #f6f8fb; }
+        .container { margin-top: 40px; }
+
+        .table th {
+            background-color: #0d6efd;
+            color: white;
+            text-align: center;
+    vertical-align: top;
+
+        }
+
+        .table td {
+            text-align: center;
+            vertical-align: middle;
+        }
+
+
+        .followup-row {
+            background-color: #fff3cd !important;
+        }
+
+        .badge-green {
+            background: #d4edda;
+            color: #155724;
+            padding: 5px 8px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .badge-red {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 5px 8px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
     </style>
 </head>
+
 <body>
 
-<nav class="navbar navbar-dark bg-primary px-3">
-    <span class="navbar-brand">PAISABADA CRM</span>
-</nav>
+<div class="container">
 
-<!-- Filters -->
-<div class="filters">
-    <input type="text" placeholder="Search by Phone or Name" class="form-control">
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>📊 Paisabada CRM – Leads</h3>
 
-    <select class="form-select">
-        <option>All Stages</option>
-        <option>New</option>
-        <option>Contacted</option>
-        <option>Interested</option>
-        <option>Converted</option>
-        <option>Lost</option>
-    </select>
+<!--        &lt;!&ndash; Excel Button &ndash;&gt;-->
+<!--        <a href="/leads/export"-->
+<!--           class="btn btn-outline-success">-->
+<!--            📥 Download Excel-->
+<!--        </a>-->
 
-    <select class="form-select">
-        <option>All Leads</option>
-        <option>Hot Lead</option>
-        <option>Normal Lead</option>
-    </select>
-</div>
+        <a th:href="@{/crm/leads/export}"
+           class="btn btn-primary mb-3">
+            ⬇ Download Excel
+        </a>
 
-<div class="container-fluid mt-3">
-    <div class="row">
+    </div>
 
-        <!-- LEFT: Lead List -->
-        <div class="col-md-5">
-            <div class="card">
-                <div class="card-header bg-primary text-white">Lead List</div>
-                <div class="card-body lead-list p-0">
-                    <table class="table table-hover mb-0">
-                        <thead class="table-light">
-                        <tr>
-                            <th>Name</th>
-                            <th>Phone</th>
-                            <th>Email</th>
-                            <th>Stage</th>
-                            <th>Follow-up</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr th:each="lead : ${leads}"
-                            th:classappend="${lead.hotLead} ? 'hot' : ''"
-                            th:onclick="|window.location='/crm/' + ${lead.id}|"
-                            class="pointer">
-                            <td>
-                                <span th:if="${lead.hotLead}">🔥</span>
-                                <span th:text="${lead.name != null ? lead.name : '-'}"></span>
-                            </td>
-                            <td th:text="${lead.phone != null ? lead.phone : '-'}"></td>
-                            <td th:text="${lead.email != null ? lead.email : '-'}"></td>
-                            <td th:text="${lead.stage != null ? lead.stage : '-'}"></td>
-                            <td th:text="${lead.followUpTime != null ? lead.followUpTime : '-'}"></td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
+    <!-- FOLLOW-UP DUE SECTION -->
+    <div th:if="${followUps != null and !followUps.isEmpty()}"
+         class="alert alert-warning">
+        🔔 <b>Follow-ups Due Today:</b>
+        <span th:text="${followUps.size()}"></span>
+    </div>
 
-        <!-- RIGHT: Lead Details -->
-        <div class="col-md-7">
-            <div class="card">
-                <div class="card-header bg-primary text-white">Lead Details</div>
-                <div class="card-body">
-                    <form th:action="@{/crm/save}" th:object="${selectedLead}" method="post">
+    <div class="card shadow">
+        <div class="card-body">
 
-                        <input type="hidden" th:field="*{id}"/>
+            <table class="table table-bordered table-hover">
 
-                        <div class="mb-2">
-                            <label>Name</label>
-                            <input type="text" class="form-control" th:field="*{name}" readonly>
-                        </div>
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Call Status</th>
+                    <th>Lead Generated</th>
+                    <th>Stage</th>
+                    <th>Follow-up</th>
+                    <th>Remarks</th>
+                    <th>Email Status</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
 
-                        <div class="mb-2">
-                            <label>Phone</label>
-                            <input type="text" class="form-control" th:field="*{phone}" readonly>
-                        </div>
+                <tbody>
 
-                        <div class="mb-2">
-                            <label>Email</label>
-                            <input type="email" class="form-control" th:field="*{email}" readonly>
-                        </div>
+                <tr th:each="lead : ${leads}"
+                    th:classappend="${lead.followUpDue} ? 'followup-row'">
 
-                        <!-- ✅ Welcome Message Status -->
-                        <div class="mb-2">
-                            <label>Welcome Message</label>
-                            <div>
-                                <span th:if="${selectedLead.welcomeMsgSent}" class="text-success fw-bold">
-                                    ✔ Sent
-                                </span>
-                                <span th:unless="${selectedLead.welcomeMsgSent}" class="text-danger">
-                                    ❌ Not Sent
-                                </span>
-                            </div>
-                        </div>
+                    <form th:action="@{/crm/lead/update}" method="post">
 
-                        <hr>
+                        <input type="hidden" name="id" th:value="${lead.id}"/>
 
-                        <!-- Call Status & Lead Generated -->
-                        <div class="row">
-                            <div class="col-md-6 mb-2">
-                                <label>Call Status</label>
-                                <select class="form-select" th:field="*{callStatus}">
-                                    <option th:value="'CONNECTED'">Connected</option>
-                                    <option th:value="'NOT_CONNECTED'">Not Connected</option>
-                                    <option th:value="'NOT_RESPONDING'">Not Responding</option>
-                                </select>
-                            </div>
+                        <td th:text="${lead.name}"></td>
+                        <td th:text="${lead.phone}"></td>
+                        <td th:text="${lead.email}"></td>
 
-                            <div class="col-md-6 mb-2">
-                                <label>Lead Generated</label>
-                                <select class="form-select" th:field="*{leadGenerated}">
-                                    <option th:value="true">Yes</option>
-                                    <option th:value="false">No</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <!-- Lead Stage -->
-                        <div class="mb-2">
-                            <label>Lead Stage</label>
-                            <select class="form-select" th:field="*{stage}">
-                                <option th:value="'NEW'">NEW</option>
-                                <option th:value="'CONTACTED'">CONTACTED</option>
-                                <option th:value="'INTERESTED'">INTERESTED</option>
-                                <option th:value="'CONVERTED'">CONVERTED</option>
-                                <option th:value="'LOST'">LOST</option>
+                        <!-- CALL STATUS -->
+                        <td>
+                            <select name="callStatus" class="form-select">
+                                <option value="CONNECTED"
+                                        th:selected="${lead.callStatus=='CONNECTED'}">CONNECTED</option>
+                                <option value="NOT_CONNECTED"
+                                        th:selected="${lead.callStatus=='NOT_CONNECTED'}">NOT CONNECTED</option>
+                                <option value="NOT_RESPONDING"
+                                        th:selected="${lead.callStatus=='NOT_RESPONDING'}">NOT RESPONDING</option>
                             </select>
-                        </div>
+                        </td>
 
-                        <!-- Follow-up -->
-                        <div class="mb-2">
-                            <label>Follow-up Date & Time</label>
-                            <input type="datetime-local" class="form-control" th:field="*{followUpTime}">
-                        </div>
+                        <!-- LEAD GENERATED -->
+                        <td>
+                            <select name="leadGenerated" class="form-select">
+                                <option value="true" th:selected="${lead.leadGenerated}">YES</option>
+                                <option value="false" th:selected="${!lead.leadGenerated}">NO</option>
+                            </select>
+                        </td>
 
-                        <!-- Remarks -->
-                        <div class="mb-2">
-                            <label>Remarks</label>
-                            <textarea class="form-control" rows="3" th:field="*{remarks}"></textarea>
-                        </div>
+                        <!-- STAGE -->
+                        <td>
+                            <select name="stage" class="form-select">
+                                <option value="NEW" th:selected="${lead.stage=='NEW'}">NEW</option>
+                                <option value="CONTACTED" th:selected="${lead.stage=='CONTACTED'}">CONTACTED</option>
+                                <option value="INTERESTED" th:selected="${lead.stage=='INTERESTED'}">INTERESTED</option>
+                                <option value="CONVERTED" th:selected="${lead.stage=='CONVERTED'}">CONVERTED</option>
+                                <option value="LOST" th:selected="${lead.stage=='LOST'}">LOST</option>
+                            </select>
+                        </td>
 
-                        <!-- Hot Lead Display -->
-                        <div class="mb-3">
-                            <label>Hot Lead</label>
-                            <div>
-                                <span th:if="${selectedLead.hotLead}" class="text-danger fw-bold">🔥 YES</span>
-                                <span th:unless="${selectedLead.hotLead}">NO</span>
-                            </div>
-                        </div>
+                        <!-- FOLLOW-UP DATE -->
+                        <td>
+                            <span th:text="${lead.followUpDate != null
+                                    ? #temporals.format(lead.followUpDate,'dd-MM-yyyy HH:mm')
+                                    : '—'}"></span>
+                        </td>
 
-                        <!-- Buttons -->
-                        <div class="d-flex gap-2">
-                            <button type="submit" class="btn btn-success">Save</button>
-                            <a class="btn btn-success" th:href="'https://wa.me/' + ${selectedLead.phone}">WhatsApp</a>
-                            <a class="btn btn-warning" th:href="'mailto:' + ${selectedLead.email}">Send Email</a>
-                        </div>
+
+                        <td>
+                            <textarea name="remarks" class="form-control" rows="2"></textarea>
+                        </td>
+                        <!-- EMAIL STATUS -->
+                        <td>
+                            <span th:if="${lead.emailSent}" class="badge-green">Sent</span>
+                            <span th:unless="${lead.emailSent}" class="badge-red">Pending</span>
+                        </td>
+
+                        <!-- ACTION -->
+                        <td>
+                            <button class="btn btn-success btn-sm">Save</button>
+                        </td>
 
                     </form>
-                </div>
-            </div>
-        </div>
+                </tr>
 
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 
 </body>
 </html>
-
-
-
-
-<!--<!DOCTYPE html>-->
-<!--<html xmlns:th="http://www.thymeleaf.org">-->
-<!--<head>-->
-<!--    <title>Paisabada CRM</title>-->
-<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">-->
-<!--    <style>-->
-<!--        body { background-color: #f5f7fb; }-->
-<!--        .lead-list { height: 75vh; overflow-y: auto; }-->
-<!--        .hot { background-color: #fff3cd; }-->
-<!--        .pointer { cursor: pointer; }-->
-<!--    </style>-->
-<!--</head>-->
-<!--<body>-->
-
-<!--<nav class="navbar navbar-dark bg-primary px-3">-->
-<!--    <span class="navbar-brand">PAISABADA CRM</span>-->
-<!--</nav>-->
-
-<!--<div class="filters mt-2 px-3">-->
-<!--    <input type="text" placeholder="Search by Phone or Name" class="form-control mb-2">-->
-<!--    <select class="form-select mb-2">-->
-<!--        <option>All Stages</option>-->
-<!--        <option>New</option>-->
-<!--        <option>Contacted</option>-->
-<!--        <option>Interested</option>-->
-<!--        <option>Converted</option>-->
-<!--        <option>Lost</option>-->
-<!--    </select>-->
-<!--    <select class="form-select mb-2">-->
-<!--        <option>All Leads</option>-->
-<!--        <option>Hot Lead</option>-->
-<!--        <option>Normal Lead</option>-->
-<!--    </select>-->
-<!--</div>-->
-
-<!--<div class="container-fluid mt-3">-->
-<!--    <div class="row">-->
-
-<!--        &lt;!&ndash; LEFT: Lead List &ndash;&gt;-->
-<!--        <div class="col-md-5">-->
-<!--            <div class="card">-->
-<!--                <div class="card-header bg-primary text-white">Lead List</div>-->
-<!--                <div class="card-body lead-list p-0" id="lead-list-container">-->
-<!--                    <div th:replace="lead-list :: leadTable"></div>-->
-<!--                </div>-->
-<!--            </div>-->
-<!--        </div>-->
-
-<!--        &lt;!&ndash; RIGHT: Lead Details &ndash;&gt;-->
-<!--        <div class="col-md-7">-->
-<!--            <div class="card">-->
-<!--                <div class="card-header bg-primary text-white">Lead Details</div>-->
-<!--                <div class="card-body">-->
-<!--                    <form th:action="@{/crm/save}" th:object="${selectedLead}" method="post">-->
-
-<!--                        <input type="hidden" th:field="*{id}"/>-->
-<!--                        <div class="mb-2"><label>Name</label><input type="text" class="form-control" th:field="*{name}" readonly></div>-->
-<!--                        <div class="mb-2"><label>Phone</label><input type="text" class="form-control" th:field="*{phone}" readonly></div>-->
-<!--                        <div class="mb-2"><label>Email</label><input type="email" class="form-control" th:field="*{email}" readonly></div>-->
-
-<!--                        <div class="mb-2">-->
-<!--                            <label>Welcome Message</label>-->
-<!--                            <div>-->
-<!--                                <span th:if="${selectedLead.welcomeMsgSent}" class="text-success fw-bold">✔ Sent</span>-->
-<!--                                <span th:unless="${selectedLead.welcomeMsgSent}" class="text-danger">❌ Not Sent</span>-->
-<!--                            </div>-->
-<!--                        </div>-->
-
-<!--                        <hr>-->
-<!--                        <div class="row">-->
-<!--                            <div class="col-md-6 mb-2">-->
-<!--                                <label>Call Status</label>-->
-<!--                                <select class="form-select" th:field="*{callStatus}">-->
-<!--                                    <option th:value="'CONNECTED'">Connected</option>-->
-<!--                                    <option th:value="'NOT_CONNECTED'">Not Connected</option>-->
-<!--                                    <option th:value="'NOT_RESPONDING'">Not Responding</option>-->
-<!--                                </select>-->
-<!--                            </div>-->
-<!--                            <div class="col-md-6 mb-2">-->
-<!--                                <label>Lead Generated</label>-->
-<!--                                <select class="form-select" th:field="*{leadGenerated}">-->
-<!--                                    <option th:value="true">Yes</option>-->
-<!--                                    <option th:value="false">No</option>-->
-<!--                                </select>-->
-<!--                            </div>-->
-<!--                        </div>-->
-
-<!--                        <div class="mb-2">-->
-<!--                            <label>Lead Stage</label>-->
-<!--                            <select class="form-select" th:field="*{stage}">-->
-<!--                                <option th:value="'NEW'">NEW</option>-->
-<!--                                <option th:value="'CONTACTED'">CONTACTED</option>-->
-<!--                                <option th:value="'INTERESTED'">INTERESTED</option>-->
-<!--                                <option th:value="'CONVERTED'">CONVERTED</option>-->
-<!--                                <option th:value="'LOST'">LOST</option>-->
-<!--                            </select>-->
-<!--                        </div>-->
-
-<!--                        <div class="mb-2">-->
-<!--                            <label>Follow-up Date & Time</label>-->
-<!--                            <input type="datetime-local" class="form-control" th:field="*{followUpTime}">-->
-<!--                        </div>-->
-
-<!--                        <div class="mb-2">-->
-<!--                            <label>Remarks</label>-->
-<!--                            <textarea class="form-control" rows="3" th:field="*{remarks}"></textarea>-->
-<!--                        </div>-->
-
-<!--                        <div class="mb-3">-->
-<!--                            <label>Hot Lead</label>-->
-<!--                            <div>-->
-<!--                                <span th:if="${selectedLead.hotLead}" class="text-danger fw-bold">🔥 YES</span>-->
-<!--                                <span th:unless="${selectedLead.hotLead}">NO</span>-->
-<!--                            </div>-->
-<!--                        </div>-->
-
-<!--                        <div class="d-flex gap-2">-->
-<!--                            <button type="submit" class="btn btn-success">Save</button>-->
-<!--                            <a class="btn btn-success" th:href="'https://wa.me/' + ${selectedLead.phone}">WhatsApp</a>-->
-<!--                            <a class="btn btn-warning" th:href="'mailto:' + ${selectedLead.email}">Send Email</a>-->
-<!--                        </div>-->
-
-<!--                    </form>-->
-<!--                </div>-->
-<!--            </div>-->
-<!--        </div>-->
-
-<!--    </div>-->
-<!--</div>-->
-
-<!--<script>-->
-<!--    const userName = "${session.userName}";-->
-<!--    const userPhone = "${session.phone}";-->
-<!--    const userEmail = "${session.email}";-->
-
-<!--    function refreshLeadList() {-->
-<!--        fetch("/crm/fragment")-->
-<!--            .then(res => res.text())-->
-<!--            .then(html => {-->
-<!--                document.getElementById("lead-list-container").innerHTML = html;-->
-<!--            });-->
-<!--    }-->
-
-<!--    // Auto-save logged-in user as lead-->
-<!--    fetch("/crm/autosave", {-->
-<!--        method: "POST",-->
-<!--        headers: { "Content-Type": "application/x-www-form-urlencoded" },-->
-<!--        body: `name=${encodeURIComponent(userName)}&phone=${encodeURIComponent(userPhone)}&email=${encodeURIComponent(userEmail)}`-->
-<!--    })-->
-<!--    .then(res => res.json())-->
-<!--    .then(data => {-->
-<!--        console.log("Auto-save response:", data);-->
-<!--        refreshLeadList();-->
-<!--    })-->
-<!--    .catch(err => console.error("Error auto-saving lead:", err));-->
-<!--</script>-->
-
-<!--</body>-->
-<!--</html>-->
