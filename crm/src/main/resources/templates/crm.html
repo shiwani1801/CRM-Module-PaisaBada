@@ -1,3 +1,590 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en" xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Paisabada CRM – Leads</title>-->
+
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">-->
+
+<!--    <style>-->
+<!--        body { background-color: #f6f8fb; }-->
+<!--        .container { margin-top: 40px; }-->
+
+<!--        .table th {-->
+<!--            background-color: #0d6efd;-->
+<!--            color: white;-->
+<!--            text-align: center;-->
+<!--    vertical-align: top;-->
+
+<!--        }-->
+
+<!--        .table td {-->
+<!--            text-align: center;-->
+<!--            vertical-align: middle;-->
+<!--        }-->
+
+
+<!--        .followup-row {-->
+<!--            background-color: #fff3cd !important;-->
+<!--        }-->
+
+<!--        .badge-green {-->
+<!--            background: #d4edda;-->
+<!--            color: #155724;-->
+<!--            padding: 5px 8px;-->
+<!--            border-radius: 5px;-->
+<!--            font-weight: 600;-->
+<!--        }-->
+
+<!--        .badge-red {-->
+<!--            background: #f8d7da;-->
+<!--            color: #721c24;-->
+<!--            padding: 5px 8px;-->
+<!--            border-radius: 5px;-->
+<!--            font-weight: 600;-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+
+<!--<body>-->
+
+<!--<div class="container">-->
+
+<!--    <div class="d-flex justify-content-between align-items-center mb-3">-->
+<!--        <h3>📊 Paisabada CRM – Leads</h3>-->
+
+<!--        <div class="d-flex gap-2">-->
+<!--            &lt;!&ndash; 🔄 SYNC BUTTON &ndash;&gt;-->
+<!--            <a th:href="@{/crm/sync}"-->
+<!--               class="btn btn-success">-->
+<!--                🔄 Sync Leads-->
+<!--            </a>-->
+
+<!--        <a th:href="@{/crm/leads/export}"-->
+<!--           class="btn btn-primary mb-3">-->
+<!--            ⬇ Download Excel-->
+<!--        </a>-->
+
+<!--    </div>-->
+
+<!--    <div th:if="${followUps != null and !followUps.isEmpty()}"-->
+<!--         class="alert alert-warning">-->
+<!--        <b>Follow-ups Due Today:</b>-->
+<!--        <span th:text="${followUps.size()}"></span>-->
+<!--    </div>-->
+
+<!--    <div class="card shadow">-->
+<!--        <div class="card-body">-->
+
+<!--            <table class="table table-bordered table-hover">-->
+
+<!--                <thead>-->
+<!--                <tr>-->
+<!--                    <th>Name</th>-->
+<!--                    <th>Phone</th>-->
+<!--                    <th>Email</th>-->
+<!--                    <th>Call Status</th>-->
+<!--                    <th>Lead Generated</th>-->
+<!--                    <th>Stage</th>-->
+<!--                    <th>Follow-up</th>-->
+<!--                    <th>Remarks</th>-->
+<!--                    <th>Email Status</th>-->
+<!--                    <th>Action</th>-->
+<!--                </tr>-->
+<!--                </thead>-->
+
+<!--                <tbody>-->
+
+<!--                <tr th:each="lead : ${leads}"-->
+<!--                    th:classappend="${lead.followUpDue} ? 'followup-row'">-->
+
+<!--                    <form th:action="@{/crm/lead/update}" method="post">-->
+
+<!--                        <input type="hidden" name="id" th:value="${lead.id}"/>-->
+
+<!--                        <td th:text="${lead.name}"></td>-->
+<!--                        <td th:text="${lead.phone}"></td>-->
+<!--                        <td th:text="${lead.email}"></td>-->
+
+<!--                        <td>-->
+<!--                            <select name="callStatus" class="form-select">-->
+<!--                                <option value="CONNECTED"-->
+<!--                                        th:selected="${lead.callStatus=='CONNECTED'}">CONNECTED-->
+<!--                                </option>-->
+<!--                                <option value="NOT_CONNECTED"-->
+<!--                                        th:selected="${lead.callStatus=='NOT_CONNECTED'}">NOT CONNECTED-->
+<!--                                </option>-->
+<!--                                <option value="NOT_RESPONDING"-->
+<!--                                        th:selected="${lead.callStatus=='NOT_RESPONDING'}">NOT RESPONDING-->
+<!--                                </option>-->
+<!--                            </select>-->
+<!--                        </td>-->
+
+<!--                        <td>-->
+<!--                            <select name="leadGenerated" class="form-select">-->
+<!--                                <option value="true" th:selected="${lead.leadGenerated}">YES</option>-->
+<!--                                <option value="false" th:selected="${!lead.leadGenerated}">NO</option>-->
+<!--                            </select>-->
+<!--                        </td>-->
+
+<!--                        <td>-->
+<!--                            <select name="stage" class="form-select">-->
+<!--                                <option value="NEW" th:selected="${lead.stage=='NEW'}">NEW</option>-->
+<!--                                <option value="CONTACTED" th:selected="${lead.stage=='CONTACTED'}">CONTACTED</option>-->
+<!--                                <option value="INTERESTED" th:selected="${lead.stage=='INTERESTED'}">INTERESTED</option>-->
+<!--                                <option value="CONVERTED" th:selected="${lead.stage=='CONVERTED'}">CONVERTED</option>-->
+<!--                                <option value="LOST" th:selected="${lead.stage=='LOST'}">LOST</option>-->
+<!--                            </select>-->
+<!--                        </td>-->
+
+<!--                        <td>-->
+<!--                            <span th:text="${lead.followUpDate != null-->
+<!--                                    ? #temporals.format(lead.followUpDate,'dd-MM-yyyy HH:mm')-->
+<!--                                    : '—'}"></span>-->
+<!--                        </td>-->
+
+
+<!--                        <td>-->
+<!--                            <textarea name="remarks" class="form-control" rows="2"></textarea>-->
+<!--                        </td>-->
+<!--                        <td>-->
+<!--                            <span th:if="${lead.emailSent}" class="badge-green">Sent</span>-->
+<!--                            <span th:unless="${lead.emailSent}" class="badge-red">Pending</span>-->
+<!--                        </td>-->
+
+<!--                        <td>-->
+<!--                            <button class="btn btn-success btn-sm">Save</button>-->
+<!--                        </td>-->
+
+<!--                    </form>-->
+<!--                </tr>-->
+
+<!--                </tbody>-->
+<!--            </table>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+<!--</body>-->
+<!--</html>-->
+
+
+
+
+
+
+
+
+
+
+
+<!--<!DOCTYPE html>-->
+<!--<html lang="en" xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Paisabada CRM – Leads</title>-->
+
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">-->
+
+<!--    <style>-->
+<!--        body { background-color: #f6f8fb; }-->
+<!--        .container { margin-top: 40px; }-->
+<!--        .table th {-->
+<!--            background-color: #0d6efd;-->
+<!--            color: white;-->
+<!--            text-align: center;-->
+<!--            vertical-align: middle;-->
+<!--        }-->
+<!--        .table td {-->
+<!--            text-align: center;-->
+<!--            vertical-align: middle;-->
+<!--        }-->
+<!--        .followup-row {-->
+<!--            background-color: #fff3cd !important;-->
+<!--        }-->
+<!--        .badge-green {-->
+<!--            background: #d4edda;-->
+<!--            color: #155724;-->
+<!--            padding: 5px 8px;-->
+<!--            border-radius: 5px;-->
+<!--            font-weight: 600;-->
+<!--        }-->
+<!--        .badge-red {-->
+<!--            background: #f8d7da;-->
+<!--            color: #721c24;-->
+<!--            padding: 5px 8px;-->
+<!--            border-radius: 5px;-->
+<!--            font-weight: 600;-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+
+<!--<body>-->
+
+<!--<div class="container">-->
+
+<!--    <div class="d-flex justify-content-between align-items-center mb-3">-->
+<!--        <h3>📊 Paisabada CRM – Leads</h3>-->
+<!--        <a th:href="@{/crm/sync}" class="btn btn-success">🔄 Sync From Admin</a>-->
+<!--    </div>-->
+
+<!--    <a th:href="@{/crm/leads/export}"-->
+<!--       class="btn btn-primary mb-3">-->
+<!--        ⬇ Download Excel-->
+<!--    </a>-->
+
+<!--    &lt;!&ndash; EMPTY STATE &ndash;&gt;-->
+<!--    <div th:if="${leads == null or #lists.isEmpty(leads)}"-->
+<!--         class="alert alert-info text-center">-->
+<!--        No leads received from Admin system.-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; TABLE &ndash;&gt;-->
+<!--    <div th:if="${leads != null and !#lists.isEmpty(leads)}"-->
+<!--         class="card shadow">-->
+
+<!--        <div class="card-body">-->
+<!--            <table class="table table-bordered table-hover">-->
+
+<!--                <thead>-->
+<!--                <tr>-->
+<!--                    <th>Name</th>-->
+<!--                    <th>Phone</th>-->
+<!--                    <th>Email</th>-->
+<!--                    <th>Call Status</th>-->
+<!--                    <th>Lead Generated</th>-->
+<!--                    <th>Stage</th>-->
+<!--                    <th>Follow-up</th>-->
+<!--                    <th>Remarks</th>-->
+<!--                    <th>Email Status</th>-->
+<!--                    <th>Action</th>-->
+<!--                </tr>-->
+<!--                </thead>-->
+
+<!--                <tbody>-->
+
+<!--&lt;!&ndash;                <tr th:each="lead : ${leads}"&ndash;&gt;-->
+<!--&lt;!&ndash;                    th:classappend="${lead.followUpDue == true} ? 'followup-row'">&ndash;&gt;-->
+<!--                <tr th:each="lead : ${leads}"-->
+<!--                    th:classappend="${lead.followUpDue != null and lead.followUpDue} ? 'followup-row'">-->
+
+<!--                    <form th:action="@{/crm/lead/update}" method="post">-->
+
+<!--                        <input type="hidden" name="id"-->
+<!--                               th:value="${lead.id}" />-->
+
+<!--                        <td th:text="${lead.name ?: '-'}"></td>-->
+<!--                        <td th:text="${lead.phone ?: '-'}"></td>-->
+<!--                        <td th:text="${lead.email ?: '-'}"></td>-->
+
+<!--                        &lt;!&ndash; Call Status &ndash;&gt;-->
+<!--                        <td>-->
+<!--                            <select name="callStatus" class="form-select">-->
+
+<!--                                <option value="CONNECTED"-->
+<!--                                        th:selected="${lead.callStatus != null and lead.callStatus.name() == 'CONNECTED'}">-->
+<!--                                    CONNECTED-->
+<!--                                </option>-->
+
+<!--                                <option value="NOT_CONNECTED"-->
+<!--                                        th:selected="${lead.callStatus == null or lead.callStatus.name() == 'NOT_CONNECTED'}">-->
+<!--                                    NOT CONNECTED-->
+<!--                                </option>-->
+
+<!--                                <option value="NOT_RESPONDING"-->
+<!--                                        th:selected="${lead.callStatus != null and lead.callStatus.name() == 'NOT_RESPONDING'}">-->
+<!--                                    NOT RESPONDING-->
+<!--                                </option>-->
+
+<!--                            </select>-->
+<!--                        </td>-->
+
+<!--                        &lt;!&ndash; Lead Generated &ndash;&gt;-->
+<!--                        <td>-->
+<!--                            <select name="leadGenerated" class="form-select">-->
+
+<!--                                <option value="true"-->
+<!--                                        th:selected="${lead.leadGenerated == true}">-->
+<!--                                    YES-->
+<!--                                </option>-->
+
+<!--                                <option value="false"-->
+<!--                                        th:selected="${lead.leadGenerated == null or lead.leadGenerated == false}">-->
+<!--                                    NO-->
+<!--                                </option>-->
+
+<!--                            </select>-->
+<!--                        </td>-->
+
+<!--                        &lt;!&ndash; Stage &ndash;&gt;-->
+<!--                        <td>-->
+<!--                            <select name="stage" class="form-select">-->
+
+<!--                                <option value="NEW"-->
+<!--                                        th:selected="${lead.stage == null or lead.stage.name() == 'NEW'}">-->
+<!--                                    NEW-->
+<!--                                </option>-->
+
+<!--                                <option value="CONTACTED"-->
+<!--                                        th:selected="${lead.stage != null and lead.stage.name() == 'CONTACTED'}">-->
+<!--                                    CONTACTED-->
+<!--                                </option>-->
+
+<!--                                <option value="INTERESTED"-->
+<!--                                        th:selected="${lead.stage != null and lead.stage.name() == 'INTERESTED'}">-->
+<!--                                    INTERESTED-->
+<!--                                </option>-->
+
+<!--                                <option value="CONVERTED"-->
+<!--                                        th:selected="${lead.stage != null and lead.stage.name() == 'CONVERTED'}">-->
+<!--                                    CONVERTED-->
+<!--                                </option>-->
+
+<!--                                <option value="LOST"-->
+<!--                                        th:selected="${lead.stage != null and lead.stage.name() == 'LOST'}">-->
+<!--                                    LOST-->
+<!--                                </option>-->
+
+<!--                            </select>-->
+<!--                        </td>-->
+
+<!--                        &lt;!&ndash; Follow-up &ndash;&gt;-->
+<!--                        <td th:text="${lead.followUpDate != null-->
+<!--                                ? #temporals.format(lead.followUpDate,'dd-MM-yyyy HH:mm')-->
+<!--                                : '—'}">-->
+<!--                        </td>-->
+
+
+
+<!--                        &lt;!&ndash; Remarks &ndash;&gt;-->
+<!--                        <td>-->
+<!--                            <textarea name="remarks"-->
+<!--                                      class="form-control"-->
+<!--                                      rows="2"-->
+<!--                                      th:text="${lead.remarks}">-->
+<!--                            </textarea>-->
+<!--                        </td>-->
+
+<!--                        &lt;!&ndash; Email Status &ndash;&gt;-->
+<!--                        <td>-->
+<!--                            <span th:if="${lead.emailSent == true}"-->
+<!--                                  class="badge-green">-->
+<!--                                Sent-->
+<!--                            </span>-->
+
+<!--                            <span th:if="${lead.emailSent == null or lead.emailSent == false}"-->
+<!--                                  class="badge-red">-->
+<!--                                Pending-->
+<!--                            </span>-->
+<!--                        </td>-->
+
+<!--                        &lt;!&ndash; Save &ndash;&gt;-->
+<!--                        <td>-->
+<!--                            <button class="btn btn-success btn-sm">-->
+<!--                                Save-->
+<!--                            </button>-->
+<!--                        </td>-->
+
+<!--                    </form>-->
+<!--                </tr>-->
+
+<!--                </tbody>-->
+<!--            </table>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--</div>-->
+<!--</body>-->
+<!--</html>-->
+
+
+
+
+
+
+
+
+
+
+
+<!--<!DOCTYPE html>-->
+<!--<html lang="en" xmlns:th="http://www.thymeleaf.org">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Paisabada CRM – Leads</title>-->
+
+<!--    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">-->
+
+<!--    <style>-->
+<!--        body { background-color: #f6f8fb; }-->
+<!--        .container { margin-top: 40px; }-->
+<!--        .table th {-->
+<!--            background-color: #0d6efd;-->
+<!--            color: white;-->
+<!--            text-align: center;-->
+<!--            vertical-align: middle;-->
+<!--        }-->
+<!--        .table td {-->
+<!--            text-align: center;-->
+<!--            vertical-align: middle;-->
+<!--        }-->
+<!--        .followup-row {-->
+<!--            background-color: #fff3cd !important;-->
+<!--        }-->
+<!--        .badge-green {-->
+<!--            background: #d4edda;-->
+<!--            color: #155724;-->
+<!--            padding: 5px 8px;-->
+<!--            border-radius: 5px;-->
+<!--            font-weight: 600;-->
+<!--        }-->
+<!--        .badge-red {-->
+<!--            background: #f8d7da;-->
+<!--            color: #721c24;-->
+<!--            padding: 5px 8px;-->
+<!--            border-radius: 5px;-->
+<!--            font-weight: 600;-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+
+<!--<body>-->
+<!--<div class="container">-->
+
+<!--    <div class="d-flex justify-content-between align-items-center mb-3">-->
+<!--        <h3>📊 Paisabada CRM – Leads</h3>-->
+<!--        <div class="d-flex gap-2">-->
+<!--            <a th:href="@{/crm/sync}" class="btn btn-success">🔄 Sync From Admin</a>-->
+<!--            <a th:href="@{/crm/leads/export}" class="btn btn-primary">⬇ Download Excel</a>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; EMPTY STATE &ndash;&gt;-->
+<!--    <div th:if="${leads == null or #lists.isEmpty(leads)}" class="alert alert-info text-center">-->
+<!--        No leads received from Admin system.-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; TABLE &ndash;&gt;-->
+<!--    <div th:if="${leads != null and !#lists.isEmpty(leads)}" class="card shadow">-->
+<!--        <div class="card-body">-->
+<!--            <table class="table table-bordered table-hover">-->
+<!--                <thead>-->
+<!--                <tr>-->
+<!--                    <th>Name</th>-->
+<!--                    <th>Phone</th>-->
+<!--                    <th>Email</th>-->
+<!--                    <th>Call Status</th>-->
+<!--                    <th>Lead Generated</th>-->
+<!--                    <th>Stage</th>-->
+<!--                    <th>Follow-up</th>-->
+<!--                    <th>Remarks</th>-->
+<!--                    <th>Email Status</th>-->
+<!--                    <th>Action</th>-->
+<!--                </tr>-->
+<!--                </thead>-->
+
+<!--                <tbody>-->
+<!--                <tr th:each="lead : ${leads}"-->
+<!--                    th:classappend="${lead.followUpDue != null and lead.followUpDue} ? 'followup-row'">-->
+
+<!--                    <form th:action="@{/crm/lead/update}" method="post">-->
+<!--                        <input type="hidden" name="id" th:value="${lead.id}" />-->
+<!--                        <input type="hidden" name="phone" th:value="${lead.phone}" />-->
+
+
+<!--                        &lt;!&ndash; Name / Phone / Email &ndash;&gt;-->
+<!--                        <td th:text="${lead.name ?: '-'}"></td>-->
+<!--                        <td th:text="${lead.phone ?: '-'}"></td>-->
+<!--                        <td th:text="${lead.email ?: '-'}"></td>-->
+
+<!--                        &lt;!&ndash; Call Status &ndash;&gt;-->
+<!--                        <td>-->
+<!--                            <select name="callStatus" class="form-select">-->
+<!--                                <option value="CONNECTED"-->
+<!--                                        th:selected="${lead.callStatus != null and lead.callStatus.name() == 'CONNECTED'}">-->
+<!--                                    CONNECTED-->
+<!--                                </option>-->
+<!--                                <option value="NOT_CONNECTED"-->
+<!--                                        th:selected="${lead.callStatus == null or lead.callStatus.name() == 'NOT_CONNECTED'}">-->
+<!--                                    NOT CONNECTED-->
+<!--                                </option>-->
+<!--                                <option value="NOT_RESPONDING"-->
+<!--                                        th:selected="${lead.callStatus != null and lead.callStatus.name() == 'NOT_RESPONDING'}">-->
+<!--                                    NOT RESPONDING-->
+<!--                                </option>-->
+<!--                            </select>-->
+<!--                        </td>-->
+
+<!--                        &lt;!&ndash; Lead Generated &ndash;&gt;-->
+<!--                        <td>-->
+<!--                            <select name="leadGenerated" class="form-select">-->
+<!--                                <option value="true" th:selected="${lead.leadGenerated == true}">YES</option>-->
+<!--                                <option value="false" th:selected="${lead.leadGenerated == null or lead.leadGenerated == false}">NO</option>-->
+<!--                            </select>-->
+<!--                        </td>-->
+
+<!--                        &lt;!&ndash; Stage &ndash;&gt;-->
+<!--                        <td>-->
+<!--                            <select name="stage" class="form-select">-->
+<!--                                <option value="NEW" th:selected="${lead.stage == null or lead.stage.name() == 'NEW'}">NEW</option>-->
+<!--                                <option value="CONTACTED" th:selected="${lead.stage != null and lead.stage.name() == 'CONTACTED'}">CONTACTED</option>-->
+<!--                                <option value="INTERESTED" th:selected="${lead.stage != null and lead.stage.name() == 'INTERESTED'}">INTERESTED</option>-->
+<!--                                <option value="CONVERTED" th:selected="${lead.stage != null and lead.stage.name() == 'CONVERTED'}">CONVERTED</option>-->
+<!--                                <option value="LOST" th:selected="${lead.stage != null and lead.stage.name() == 'LOST'}">LOST</option>-->
+<!--                            </select>-->
+<!--                        </td>-->
+
+<!--                        &lt;!&ndash; Follow-up Date &ndash;&gt;-->
+<!--                        <td th:text="${lead.followUpDate != null ? #temporals.format(lead.followUpDate,'dd-MM-yyyy HH:mm') : '—'}"></td>-->
+
+<!--                        &lt;!&ndash; Remarks &ndash;&gt;-->
+<!--                        <td>-->
+<!--                            <textarea name="remarks" class="form-control" rows="2" th:text="${lead.remarks ?: ''}"></textarea>-->
+<!--                        </td>-->
+
+<!--                        &lt;!&ndash; Email Status &ndash;&gt;-->
+<!--                        <td>-->
+<!--                            <span th:if="${lead.emailSent == true}" class="badge-green">Sent</span>-->
+<!--                            <span th:if="${lead.emailSent == null or lead.emailSent == false}" class="badge-red">Pending</span>-->
+<!--                        </td>-->
+
+<!--                        &lt;!&ndash; Save &ndash;&gt;-->
+<!--                        <td>-->
+<!--                            <button class="btn btn-success btn-sm">Save</button>-->
+<!--                        </td>-->
+<!--                    </form>-->
+
+
+<!--                </tr>-->
+<!--                </tbody>-->
+
+<!--            </table>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+<!--</body>-->
+<!--</html>-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -7,78 +594,70 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
-        body { background-color: #f6f8fb; }
-        .container { margin-top: 40px; }
-
+        body {
+            background-color: #f6f8fb;
+        }
+        .container {
+            margin-top: 40px;
+        }
         .table th {
             background-color: #0d6efd;
             color: white;
             text-align: center;
-    vertical-align: top;
-
+            vertical-align: middle;
         }
-
         .table td {
             text-align: center;
             vertical-align: middle;
         }
-
-
         .followup-row {
             background-color: #fff3cd !important;
         }
-
         .badge-green {
-            background: #d4edda;
+            background-color: #d4edda;
             color: #155724;
-            padding: 5px 8px;
-            border-radius: 5px;
+            padding: 6px 10px;
+            border-radius: 6px;
             font-weight: 600;
         }
-
         .badge-red {
-            background: #f8d7da;
+            background-color: #f8d7da;
             color: #721c24;
-            padding: 5px 8px;
-            border-radius: 5px;
+            padding: 6px 10px;
+            border-radius: 6px;
             font-weight: 600;
         }
     </style>
 </head>
 
 <body>
-
 <div class="container">
 
     <!-- HEADER -->
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h3>📊 Paisabada CRM – Leads</h3>
-
-<!--        &lt;!&ndash; Excel Button &ndash;&gt;-->
-<!--        <a href="/leads/export"-->
-<!--           class="btn btn-outline-success">-->
-<!--            📥 Download Excel-->
-<!--        </a>-->
-
-        <a th:href="@{/crm/leads/export}"
-           class="btn btn-primary mb-3">
-            ⬇ Download Excel
-        </a>
-
+        <div class="d-flex gap-2">
+            <a th:href="@{/crm/sync}" class="btn btn-success">
+                🔄 Sync From Admin
+            </a>
+            <a th:href="@{/crm/leads/export}" class="btn btn-primary">
+                ⬇ Download Excel
+            </a>
+        </div>
     </div>
 
-    <!-- FOLLOW-UP DUE SECTION -->
-    <div th:if="${followUps != null and !followUps.isEmpty()}"
-         class="alert alert-warning">
-        🔔 <b>Follow-ups Due Today:</b>
-        <span th:text="${followUps.size()}"></span>
+    <!-- EMPTY STATE -->
+    <div th:if="${leads == null or #lists.isEmpty(leads)}"
+         class="alert alert-info text-center">
+        No leads available. Click <b>Sync From Admin</b> to fetch data.
     </div>
 
-    <div class="card shadow">
+    <!-- LEADS TABLE -->
+    <div th:if="${leads != null and !#lists.isEmpty(leads)}"
+         class="card shadow">
+
         <div class="card-body">
-
             <table class="table table-bordered table-hover">
-
                 <thead>
                 <tr>
                     <th>Name</th>
@@ -95,79 +674,107 @@
                 </thead>
 
                 <tbody>
-
                 <tr th:each="lead : ${leads}"
                     th:classappend="${lead.followUpDue} ? 'followup-row'">
 
                     <form th:action="@{/crm/lead/update}" method="post">
 
+                        <!-- Hidden Fields -->
                         <input type="hidden" name="id" th:value="${lead.id}"/>
+                        <input type="hidden" name="phone" th:value="${lead.phone}"/>
 
-                        <td th:text="${lead.name}"></td>
+                        <!-- Name -->
+                        <td th:text="${lead.name ?: '-'}"></td>
+
+                        <!-- Phone -->
                         <td th:text="${lead.phone}"></td>
-                        <td th:text="${lead.email}"></td>
 
-                        <!-- CALL STATUS -->
+                        <!-- Email -->
+                        <td th:text="${lead.email ?: '-'}"></td>
+
+                        <!-- Call Status -->
                         <td>
-                            <select name="callStatus" class="form-select">
+                            <select name="callStatus" class="form-select form-select-sm">
                                 <option value="CONNECTED"
-                                        th:selected="${lead.callStatus=='CONNECTED'}">CONNECTED</option>
+                                        th:selected="${lead.callStatus?.name() == 'CONNECTED'}">
+                                    CONNECTED
+                                </option>
                                 <option value="NOT_CONNECTED"
-                                        th:selected="${lead.callStatus=='NOT_CONNECTED'}">NOT CONNECTED</option>
+                                        th:selected="${lead.callStatus == null or lead.callStatus.name() == 'NOT_CONNECTED'}">
+                                    NOT CONNECTED
+                                </option>
                                 <option value="NOT_RESPONDING"
-                                        th:selected="${lead.callStatus=='NOT_RESPONDING'}">NOT RESPONDING</option>
+                                        th:selected="${lead.callStatus?.name() == 'NOT_RESPONDING'}">
+                                    NOT RESPONDING
+                                </option>
                             </select>
                         </td>
 
-                        <!-- LEAD GENERATED -->
+                        <!-- Lead Generated -->
                         <td>
-                            <select name="leadGenerated" class="form-select">
-                                <option value="true" th:selected="${lead.leadGenerated}">YES</option>
-                                <option value="false" th:selected="${!lead.leadGenerated}">NO</option>
+                            <select name="leadGenerated" class="form-select form-select-sm">
+                                <option value="true"
+                                        th:selected="${lead.leadGenerated}">
+                                    YES
+                                </option>
+                                <option value="false"
+                                        th:selected="${!lead.leadGenerated}">
+                                    NO
+                                </option>
                             </select>
                         </td>
 
-                        <!-- STAGE -->
+                        <!-- Stage -->
                         <td>
-                            <select name="stage" class="form-select">
-                                <option value="NEW" th:selected="${lead.stage=='NEW'}">NEW</option>
-                                <option value="CONTACTED" th:selected="${lead.stage=='CONTACTED'}">CONTACTED</option>
-                                <option value="INTERESTED" th:selected="${lead.stage=='INTERESTED'}">INTERESTED</option>
-                                <option value="CONVERTED" th:selected="${lead.stage=='CONVERTED'}">CONVERTED</option>
-                                <option value="LOST" th:selected="${lead.stage=='LOST'}">LOST</option>
+                            <select name="stage" class="form-select form-select-sm">
+                                <option value="NEW" th:selected="${lead.stage?.name() == 'NEW'}">NEW</option>
+                                <option value="CONTACTED" th:selected="${lead.stage?.name() == 'CONTACTED'}">CONTACTED</option>
+                                <option value="INTERESTED" th:selected="${lead.stage?.name() == 'INTERESTED'}">INTERESTED</option>
+                                <option value="CONVERTED" th:selected="${lead.stage?.name() == 'CONVERTED'}">CONVERTED</option>
+                                <option value="LOST" th:selected="${lead.stage?.name() == 'LOST'}">LOST</option>
                             </select>
                         </td>
 
-                        <!-- FOLLOW-UP DATE -->
-                        <td>
-                            <span th:text="${lead.followUpDate != null
-                                    ? #temporals.format(lead.followUpDate,'dd-MM-yyyy HH:mm')
-                                    : '—'}"></span>
+                        <!-- Follow-up Date -->
+                        <td th:text="${lead.followUpDate != null
+                                ? #temporals.format(lead.followUpDate,'dd-MM-yyyy HH:mm')
+                                : '—'}">
                         </td>
 
-
+                        <!-- Remarks -->
                         <td>
-                            <textarea name="remarks" class="form-control" rows="2"></textarea>
+                            <textarea name="remarks"
+                                      class="form-control form-control-sm"
+                                      rows="2"
+                                      th:text="${lead.remarks ?: ''}">
+                            </textarea>
                         </td>
-                        <!-- EMAIL STATUS -->
+
+                        <!-- Email Status -->
                         <td>
-                            <span th:if="${lead.emailSent}" class="badge-green">Sent</span>
-                            <span th:unless="${lead.emailSent}" class="badge-red">Pending</span>
+                            <span th:if="${lead.emailSent}" class="badge-green">
+                                Sent
+                            </span>
+                            <span th:if="${!lead.emailSent}" class="badge-red">
+                                Pending
+                            </span>
                         </td>
 
-                        <!-- ACTION -->
+                        <!-- Save Button -->
                         <td>
-                            <button class="btn btn-success btn-sm">Save</button>
+                            <button type="submit"
+                                    class="btn btn-success btn-sm">
+                                Save
+                            </button>
                         </td>
 
                     </form>
                 </tr>
-
                 </tbody>
+
             </table>
         </div>
     </div>
 </div>
-
 </body>
 </html>

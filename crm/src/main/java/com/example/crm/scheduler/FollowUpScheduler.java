@@ -24,14 +24,14 @@ public class FollowUpScheduler {
         List<Lead> leads = leadRepository
                 .findByFollowUpDateBeforeAndStageNot(
                         LocalDateTime.now(),
-                        LeadStage.CLOSED
+                        LeadStage.LOST
                 );
 
         for (Lead lead : leads) {
             if (!Boolean.TRUE.equals(lead.getFollowUpDue())) {
                 lead.setFollowUpDue(true);
                 leadRepository.save(lead);
-                System.out.println("🔔 Follow-up due: " + lead.getName());
+                System.out.println("Follow-up due: " + lead.getName());
             }
         }
     }

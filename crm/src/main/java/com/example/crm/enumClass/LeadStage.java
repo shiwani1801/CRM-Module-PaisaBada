@@ -5,5 +5,5 @@ public enum LeadStage {
     CONTACTED,
     INTERESTED,
     CONVERTED,
-    CLOSED
+    LOST
 }
